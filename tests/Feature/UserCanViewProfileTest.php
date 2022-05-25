@@ -46,8 +46,7 @@ class UserCanViewProfileTest extends TestCase
 
         $this->actingAs($user = factory(User::class)->create(), 'api');
         $post = factory(Post::class)->create(['user_id' => $user->id]);
-
-        $response = $this->get('api/users/'.$user->id.'/posts');
+        $response = $this->get('api/users/'.$post->user_id.'/posts');
         
         $response->assertStatus(200);
 
